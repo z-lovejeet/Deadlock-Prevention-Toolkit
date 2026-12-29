@@ -45,3 +45,8 @@ cd ..
 
 # 5 Start the Node.js server
 node server.js
+```
+
+Then open **http://localhost:3000** in your browser.
+
+You can also start the server with `npm start`. To use a different port, set the `PORT` environment variable, for example `PORT=4000 npm start`.
