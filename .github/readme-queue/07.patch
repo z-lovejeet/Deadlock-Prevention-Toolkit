@@ -1,0 +1,13 @@
+--- a/README.md
++++ b/README.md
+@@ -130,3 +130,10 @@
+ ├── package.json
+ └── README.md
+ ```
++
++---
++
++### Notes
++- The server runs the compiled program at `algorithms/banker`. The repository includes a Windows build (`banker.exe`); on macOS or Linux, compile it yourself with step 4 of the setup.
++- The matrix inputs on the web page accept values from 0 to 9.
++- The Resource Allocation Graph draws allocation edges (resource → process) for every non-zero entry in the Allocation matrix.

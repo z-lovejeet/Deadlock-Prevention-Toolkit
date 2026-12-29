@@ -1,0 +1,49 @@
+name: Daily README update
+
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 12:00 IST
+    - cron: "30 12 * * *"  # 18:00 IST, backup in case the first run is skipped
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/readme-queue.yml"]
+
+permissions:
+  contents: write
+
+concurrency: readme-queue
+
+jobs:
+  apply-next:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply the next queued README change
+        env:
+          TZ: Asia/Kolkata
+        run: |
+          next=$(ls .github/readme-queue/*.patch 2>/dev/null | sort | head -n 1)
+          if [ -z "$next" ]; then
+            echo "Queue is empty, nothing to do."
+            exit 0
+          fi
+
+          last=$(git log -1 --diff-filter=D --format=%cd --date=format-local:%F -- .github/readme-queue)
+          if [ "$last" = "$(date +%F)" ]; then
+            echo "Already applied a change today, skipping."
+            exit 0
+          fi
+
+          msg=$(cat "${next%.patch}.msg")
+          git apply "$next"
+          git rm -q "$next" "${next%.patch}.msg"
+          git add README.md
+
+          git config user.name "Lovejeet Singh"
+          git config user.email "85912044+z-lovejeet@users.noreply.github.com"
+          git commit -m "$msg"
+          git push

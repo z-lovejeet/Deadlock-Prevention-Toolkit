@@ -1,0 +1,26 @@
+--- a/README.md
++++ b/README.md
+@@ -93,3 +93,23 @@
+ 4. It repeats until every process has finished (safe state) or no remaining process can run (unsafe state).
+ 
+ The Node.js server passes your input to this program and returns its output to the web page.
++
++---
++
++### API
++The web page talks to one endpoint, which you can also call directly.
++
++**`POST /detect`**
++
++Request body (JSON): `p` (number of processes), `r` (number of resources), `alloc` and `max` (`p × r` matrices) and `avail` (array of length `r`).
++
++```bash
++curl -X POST http://localhost:3000/detect \
++  -H "Content-Type: application/json" \
++  -d '{"p":5,"r":3,"alloc":[[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]],"max":[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]],"avail":[3,3,2]}'
++```
++
++Response:
++```json
++{"result":"System is in a Safe State.\nSafe Sequence: P1 -> P3 -> P4 -> P0 -> P2"}
++```
